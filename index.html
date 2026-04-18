@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>NeuraMail - AI-Powered Gmail Assistant</title>
+    <meta name="description" content="Control your Gmail inbox using natural voice commands. Speak or type commands to manage your emails effortlessly.">
+    <meta name="theme-color" content="#00d4ff">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="NeuraMail">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="icon" type="image/x-icon" href="favicon.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-microphone-alt"></i>
+                <span>NeuraMail</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#demo">Try It Now</a></li>
+            </ul>
+            <div class="nav-right">
+                <button class="theme-toggle" id="theme-toggle" onclick="toggleDarkMode()" title="Toggle Dark/Light Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background"></div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    <i class="fas fa-microphone-alt"></i>
+                    NeuraMail
+                </h1>
+                <p class="hero-subtitle">AI-Powered Gmail Assistant with Speech & Machine Learning</p>
+                <p class="hero-description">
+                    Control your Gmail inbox using natural voice commands. 
+                    Speak or type commands to manage your emails effortlessly.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#demo" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Get Started
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card">
+                    <div class="card-header">
+                        <span class="status-dot"></span>
+                        <span>Voice Email ML</span>
+                    </div>
+                    <div class="card-content">
+                        <div class="command-line">
+                            <span class="prompt">$</span>
+                            <span class="command">show unread emails</span>
+                        </div>
+                        <div class="response">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Displaying 10 unread emails...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Quick Info Section -->
+    <section id="about" class="about" style="padding: 3rem 0;">
+        <div class="container">
+            <div class="about-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-microphone"></i>
+                    </div>
+                    <h3>Voice Commands</h3>
+                    <p>Speak naturally to manage your emails</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Smart AI</h3>
+                    <p>Understands your intent automatically</p>
+                </div>
+                <div class="about-card">
+                    <div class="card-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Secure</h3>
+                    <p>Safe OAuth authentication</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section id="demo" class="demo">
+        <div class="container">
+            <h2 class="section-title">Manage Your Gmail</h2>
+            <p class="section-subtitle">Connect and start managing your emails</p>
+            <div class="demo-container">
+                <!-- Quick Command Panel -->
+                <div class="quick-commands-panel">
+                    <h3><i class="fas fa-bolt"></i> Quick Commands</h3>
+                    <div class="commands-grid" id="quick-commands">
+                        <button class="quick-cmd-btn" onclick="executeQuickCommand('show unread emails')">
+                            <i class="fas fa-envelope-open"></i> Show Unread
+                        </button>
+                        <button class="quick-cmd-btn" onclick="executeQuickCommand('show important emails')">
+                            <i class="fas fa-star"></i> Show Important
+                        </button>
+                        <button class="quick-cmd-btn" onclick="executeQuickCommand('show promotional emails')">
+                            <i class="fas fa-tag"></i> Show Promotions
+                        </button>
+                        <!-- <button class="quick-cmd-btn" onclick="executeQuickCommand('show starred emails')">
+                            <i class="fas fa-bookmark"></i> Show Starred
+                        </button> -->
+                        <button class="quick-cmd-btn danger" onclick="executeQuickCommand('delete promotional mails')">
+                            <i class="fas fa-trash"></i> Delete Promotions
+                        </button>
+                        <!-- <button class="quick-cmd-btn" onclick="executeQuickCommand('star important mails')">
+                            <i class="fas fa-star"></i> Star Important
+                        </button> -->
+                    </div>
+                </div>
+
+                <!-- Terminal Section -->
+                <div class="demo-terminal">
+                    <div class="terminal-header">
+                        <div class="terminal-buttons">
+                            <span class="btn-close"></span>
+                            <span class="btn-minimize"></span>
+                            <span class="btn-maximize"></span>
+                        </div>
+                        <div class="terminal-title">
+                            <i class="fas fa-terminal"></i>
+                            NeuraMail Terminal
+                            <span class="connection-status" id="connection-status">
+                                <i class="fas fa-circle"></i> <span id="status-text">Checking...</span>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="terminal-body" id="terminal-output">
+                        <div class="terminal-line info">
+                            <span class="prompt">✨</span>
+                            <span class="command">Ready to manage your emails</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="demo-controls">
+                    <button class="demo-btn primary" onclick="initializeConnection()">
+                        <i class="fas fa-plug"></i> Connect
+                    </button>
+                    <button class="demo-btn" onclick="runDemo()">
+                        <i class="fas fa-play"></i> Run Demo
+                    </button>
+                    <button class="demo-btn" id="voice-btn" onclick="toggleVoiceRecognition()">
+                        <i class="fas fa-microphone"></i> <span id="voice-btn-text">Voice</span>
+                    </button>
+                    <button class="demo-btn secondary" onclick="clearTerminal()">
+                        <i class="fas fa-eraser"></i> Clear
+                    </button>
+                    <button class="demo-btn secondary" onclick="resetDemo()">
+                        <i class="fas fa-redo"></i> Reset
+                    </button>
+                </div>
+
+                <!-- Email Display Section -->
+                <div class="emails-display-section" id="emails-display" style="display: none;">
+                    <div class="emails-header">
+                        <h3><i class="fas fa-inbox"></i> Emails (<span id="total-emails">0</span>)</h3>
+                    </div>
+                    <div class="emails-list" id="emails-list">
+                        <!-- Emails will be displayed here -->
+                    </div>
+                </div>
+
+                <!-- Command Input with Suggestions -->
+                <div class="command-input-section">
+                    <div class="input-wrapper">
+                        <input type="text" id="command-input" class="command-input" 
+                               placeholder="Type or speak your command... (e.g., show unread emails)"
+                               onkeypress="handleCommandInput(event)"
+                               oninput="showCommandSuggestions(this.value)">
+                        <button class="input-send-btn" onclick="sendCommand()">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                    <div class="command-suggestions" id="command-suggestions"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Email Preview Modal -->
+    <div class="modal-overlay" id="email-modal" onclick="closeEmailModal()" style="display: none;">
+        <div class="modal-content" onclick="event.stopPropagation()">
+            <div class="modal-header">
+                <h3><i class="fas fa-envelope-open"></i> Email Details</h3>
+                <button class="modal-close" onclick="closeEmailModal()" title="Close (Esc)">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="email-modal-body">
+                <!-- Email details will be shown here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2025 NeuraMail. AI-Powered Gmail Assistant</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
